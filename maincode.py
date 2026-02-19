@@ -1,16 +1,14 @@
-# Roll: 102303229
-
 import os
 import sys
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-R = 102303229
+R = int(sys.argv[1]) if len(sys.argv) > 1 else 102303229
 DATA_PATH = "data.csv"
 
 # roll based parameters
-a_r = 0.05 * (R % 7)
+a_r = 0.05 * ((R % 7) + 1)
 b_r = 0.3 * ((R % 5) + 1)
 
 print(f"Roll {R} -> a_r={a_r:.4f}, b_r={b_r:.4f}")
